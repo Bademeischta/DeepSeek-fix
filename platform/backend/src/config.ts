@@ -261,6 +261,10 @@ export default {
           process.env.ARCHESTRA_GEMINI_VERTEX_AI_CREDENTIALS_FILE || "",
       },
     },
+    deepseek: {
+      baseUrl:
+        process.env.ARCHESTRA_DEEPSEEK_BASE_URL || "https://api.deepseek.com",
+    },
   },
   chat: {
     openai: {
@@ -281,6 +285,12 @@ export default {
         process.env.ARCHESTRA_CHAT_GEMINI_BASE_URL ||
         "https://generativelanguage.googleapis.com",
     },
+    deepseek: {
+      apiKey: process.env.ARCHESTRA_CHAT_DEEPSEEK_API_KEY || "",
+      baseUrl:
+        process.env.ARCHESTRA_CHAT_DEEPSEEK_BASE_URL ||
+        "https://api.deepseek.com",
+    },
     mcp: {
       remoteServerUrl: process.env.ARCHESTRA_CHAT_MCP_SERVER_URL || "",
       remoteServerHeaders: process.env.ARCHESTRA_CHAT_MCP_SERVER_HEADERS
@@ -289,14 +299,23 @@ export default {
     },
     defaultModel:
       process.env.ARCHESTRA_CHAT_DEFAULT_MODEL || "claude-opus-4-1-20250805",
-    defaultProvider: ((): "anthropic" | "openai" | "gemini" => {
+    defaultProvider: (():
+      | "anthropic"
+      | "openai"
+      | "gemini"
+      | "deepseek" => {
       const provider = process.env.ARCHESTRA_CHAT_DEFAULT_PROVIDER;
-      const validProviders = ["anthropic", "openai", "gemini"] as const;
+      const validProviders = [
+        "anthropic",
+        "openai",
+        "gemini",
+        "deepseek",
+      ] as const;
       if (
         provider &&
         validProviders.includes(provider as (typeof validProviders)[number])
       ) {
-        return provider as "anthropic" | "openai" | "gemini";
+        return provider as "anthropic" | "openai" | "gemini" | "deepseek";
       }
       return "anthropic";
     })(),

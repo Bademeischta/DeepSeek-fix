@@ -45,6 +45,22 @@ Archestra Platform acts as a security proxy between your AI applications and LLM
 - **Base URL**: `http://localhost:9000/v1/anthropic/{agent-id}`
 - **Authentication**: Pass your Anthropic API key in the `x-api-key` header
 
+## DeepSeek
+
+### Supported DeepSeek APIs
+
+- **Chat Completions API** (`/chat/completions`) - ✅ Fully supported
+
+### DeepSeek Connection Details
+
+- **Base URL**: `http://localhost:9000/v1/deepseek/{agent-id}`
+- **Authentication**: Pass your DeepSeek API key in the `Authorization` header as `Bearer <your-api-key>`
+
+### Important Notes
+
+- **OpenAI Compatibility**: DeepSeek is fully compatible with the OpenAI API format. You can use OpenAI SDKs by setting the base URL to point to the Archestra proxy and using your DeepSeek API key.
+- **Model Names**: Common model names include `deepseek-chat` and `deepseek-reasoner`.
+
 ## Google Gemini
 
 Archestra supports both the [Google AI Studio](https://ai.google.dev/) (Gemini Developer API) and [Vertex AI](https://cloud.google.com/vertex-ai) implementations of the Gemini API.

@@ -46,6 +46,14 @@ describe("detectProviderFromModel", () => {
     });
   });
 
+  describe("deepseek models", () => {
+    it("detects deepseek models as deepseek", () => {
+      expect(detectProviderFromModel("deepseek-chat")).toBe("deepseek");
+      expect(detectProviderFromModel("deepseek-reasoner")).toBe("deepseek");
+      expect(detectProviderFromModel("DeepSeek-V3")).toBe("deepseek");
+    });
+  });
+
   describe("unknown models", () => {
     it("defaults to anthropic for unknown models", () => {
       expect(detectProviderFromModel("some-unknown-model")).toBe("anthropic");
